@@ -1,0 +1,2218 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>🌊🫧</title>
+
+<style>
+
+  :root {
+    --bg-top: #dcecff;
+    --bg-bot: #eef5ff;
+    --dark-bg-base: #050811;
+
+    --persp-pitch: 6deg;
+    --persp-squash: 0.11;
+
+    --light-x: 28%;
+    --light-y: 22%;
+    --sub-light-x: 72%;
+    --sub-light-y: 78%;
+    --light-nx: -0.36;
+    --light-ny: -0.56;
+    --light-glint-x: 35%;
+
+    --celestial-spec: rgba(255, 255, 255, 0.98);
+    --celestial-sub-spec: rgba(224, 242, 254, 0.56);
+    --celestial-glow: rgba(224, 242, 254, 0.55);
+    --surface-rim-color: rgba(255, 255, 255, 0.98);
+    --surface-dark-rim: rgba(90, 158, 194, 0.54);
+    --stain-color: rgba(248, 250, 252, 0.62);
+    --bubble-rim-edge: rgba(90, 118, 140, 0.44);
+    --cmy-cyan: rgba(165, 235, 255, 0.42);     
+    --cmy-magenta: rgba(251, 207, 232, 0.44);  
+    --cmy-yellow: rgba(254, 249, 195, 0.34);   
+
+    --underwater-tint: rgba(186, 235, 252, 0.24);
+    --underwater-shadow: rgba(145, 212, 238, 0.20);
+    --underwater-bright: 1.02;
+
+    --liq-top: rgba(230, 247, 251, 0.34);
+    --liq-bot: rgba(187, 230, 245, 0.52);
+    --liq-mint-glow: rgba(204, 251, 241, 0.32);
+    --caustic-net: rgba(255, 255, 255, 0.85);
+    --caustic-shadow: rgba(148, 208, 232, 0.22);
+
+    --gl-bg: rgba(255, 255, 255, 0.28);
+    --gl-border: rgba(255, 255, 255, 0.88);
+    --gl-shadow: 0 12px 32px rgba(31, 38, 135, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    --gl-txt: #162238;
+    --gl-txt-shadow: rgba(255, 255, 255, 0.75);
+    --gl-bottle-bg: rgba(255, 255, 255, 0.88);
+    --gl-modal-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.06) 100%);
+    --gl-tank-grad: linear-gradient(155deg, rgba(224, 245, 254, 0.18) 0%, rgba(196, 234, 250, 0.26) 100%);
+    --gl-refract-line: rgba(90, 118, 140, 0.52);
+    --gl-inset-crease: rgba(90, 118, 140, 0.36);
+    --gl-inset-deep: rgba(115, 148, 174, 0.16);
+    --gl-inset-rim: rgba(255, 255, 255, 0.98);
+    --gl-inset-refract: rgba(224, 246, 255, 0.72);
+    --gl-bottom-caustic: rgba(255, 255, 255, 0.96);
+    --gl-floor-rim: rgba(255, 255, 255, 0.78);
+  }
+
+  html.dark {
+    --celestial-spec: rgba(224, 242, 254, 0.94);
+    --celestial-sub-spec: rgba(186, 230, 253, 0.36);
+    --celestial-glow: rgba(77, 238, 234, 0.34);
+    --surface-rim-color: rgba(255, 255, 255, 0.94);
+    --surface-dark-rim: rgba(77, 238, 234, 0.48);
+    --stain-color: rgba(186, 230, 253, 0.22);
+    --bubble-rim-edge: rgba(224, 242, 254, 0.48);
+    --cmy-cyan: rgba(56, 189, 248, 0.28);      
+    --cmy-magenta: rgba(192, 132, 252, 0.22);  
+    --cmy-yellow: rgba(226, 232, 240, 0.10);   
+
+    --underwater-tint: rgba(6, 36, 62, 0.62);
+    --underwater-shadow: rgba(2, 16, 32, 0.72);
+    --underwater-bright: 0.60;
+
+    --liq-top: rgba(10, 25, 47, 0.48);
+    --liq-bot: rgba(17, 58, 93, 0.66);
+    --liq-mint-glow: rgba(77, 238, 234, 0.18);
+    --caustic-net: rgba(0, 240, 255, 0.62);
+    --caustic-shadow: rgba(2, 12, 27, 0.48);
+
+    --gl-bg: rgba(15, 23, 42, 0.52);
+    --gl-border: rgba(224, 242, 254, 0.52);
+    --gl-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    --gl-txt: #f1f5f9;
+    --gl-txt-shadow: rgba(0, 0, 0, 0.82);
+    --gl-bottle-bg: rgba(15, 23, 42, 0.88);
+    --gl-modal-bg: linear-gradient(135deg, rgba(30, 41, 59, 0.34) 0%, rgba(15, 23, 42, 0.10) 100%);
+    --gl-tank-grad: linear-gradient(155deg, rgba(24, 30, 56, 0.72) 0%, rgba(17, 36, 66, 0.56) 100%);
+    --gl-refract-line: rgba(125, 211, 252, 0.34);
+    --gl-inset-crease: rgba(0, 0, 0, 0.92);
+    --gl-inset-deep: rgba(6, 14, 34, 0.78);
+    --gl-inset-rim: rgba(186, 230, 253, 0.56);
+    --gl-inset-refract: rgba(232, 121, 249, 0.22);
+    --gl-bottom-caustic: rgba(0, 240, 255, 0.52);
+    --gl-floor-rim: rgba(125, 211, 252, 0.68);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    min-height: 100dvh;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", sans-serif;
+    color: var(--gl-txt);
+    background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-bot) 100%);
+    transition: background 0.55s ease, color 0.4s ease;
+    padding: 64px 16px 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+  }
+
+  html.dark body {
+    background: radial-gradient(circle at var(--light-glint-x) 16%, #16223b 0%, var(--dark-bg-base) 74%);
+  }
+
+  .theme-switch {
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    z-index: 90;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 3px;
+    border-radius: 999px;
+    background: var(--gl-bg);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--gl-border);
+    box-shadow: var(--gl-shadow);
+  }
+
+  .theme-btn {
+    border: none;
+    background: transparent;
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+
+  .theme-btn:active { transform: scale(0.88); }
+
+  .theme-options {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, margin-top 0.22s ease;
+  }
+
+  .theme-switch.is-open .theme-options {
+    max-height: 110px;
+    opacity: 1;
+    margin-top: 2px;
+  }
+
+</style>
+</head>
+<body>
+
+  <div class="theme-switch" id="themeSwitch" aria-label="主題切換">
+    <button type="button" class="theme-btn" id="themeMainBtn" data-mode="auto">🌗</button>
+    <div class="theme-options" id="themeOptions">
+      <button type="button" class="theme-btn" data-mode="light">🌞</button>
+      <button type="button" class="theme-btn" data-mode="dark">🌝</button>
+      <button type="button" class="theme-btn" data-mode="auto">🌗</button>
+    </div>
+  </div>
+
+<script>
+(() => {
+
+  const CoreUtils = {
+    clamp: (val, min, max) => Math.max(min, Math.min(max, val)),
+    lerp: (cur, target, factor) => cur + (target - cur) * factor,
+    sleep: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+    loadFont: async (familyName, hostPart, pathPart) => {
+      try {
+        const font = new FontFace(familyName, "url(https://" + hostPart + "/" + pathPart + ")");
+        const loaded = await font.load();
+        document.fonts.add(loaded);
+      } catch (err) {}
+    }
+  };
+
+  const CoreTicker = (() => {
+    const subscribers = new Set();
+    let lastTs = 0;
+    let running = false;
+
+    const loop = (now) => {
+      if (!lastTs) lastTs = now;
+      const dt = Math.min(0.05, (now - lastTs) / 1000);
+      lastTs = now;
+      subscribers.forEach((fn) => fn(dt, now));
+      requestAnimationFrame(loop);
+    };
+
+    return {
+      subscribe: (fn) => {
+        subscribers.add(fn);
+        if (!running) {
+          running = true;
+          requestAnimationFrame(loop);
+        }
+        return () => subscribers.delete(fn);
+      }
+    };
+  })();
+
+  const CoreTheme = (() => {
+    const listeners = new Set();
+    const iconMap = { auto: "🌗", light: "🌞", dark: "🌝" };
+    let currentMode = "auto";
+    let currentIsDark = false;
+    const mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+
+    const apply = (mode) => {
+      currentMode = mode;
+      currentIsDark = Boolean(mode === "dark" || (mode === "auto" && mq && mq.matches));
+      document.documentElement.classList.toggle("dark", currentIsDark);
+
+      const mainBtn = document.getElementById("themeMainBtn");
+      if (mainBtn) mainBtn.textContent = iconMap[mode] || "🌗";
+      listeners.forEach((fn) => fn(currentIsDark, mode));
+    };
+
+    const init = () => {
+      const dock = document.getElementById("themeSwitch");
+      const mainBtn = document.getElementById("themeMainBtn");
+      const optionsBox = document.getElementById("themeOptions");
+
+      if (dock && mainBtn && optionsBox) {
+        mainBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          dock.classList.toggle("is-open");
+        });
+        optionsBox.addEventListener("click", (e) => {
+          const btn = e.target.closest(".theme-btn");
+          if (btn) {
+            e.stopPropagation();
+            apply(btn.getAttribute("data-mode") || "auto");
+            dock.classList.remove("is-open");
+          }
+        });
+        document.addEventListener("click", () => dock.classList.remove("is-open"));
+      }
+      if (mq && mq.addEventListener) {
+        mq.addEventListener("change", () => {
+          if (currentMode === "auto") apply("auto");
+        });
+      }
+      apply("auto");
+    };
+
+    return {
+      init,
+      setMode: apply,
+      isDark: () => currentIsDark,
+      onChange: (fn) => {
+        listeners.add(fn);
+        return () => listeners.delete(fn);
+      }
+    };
+  })();
+
+  const CoreLight = (() => {
+    const rootStyle = document.documentElement.style;
+    const state = {
+      nx: -0.35,      
+      ny: -0.58,      
+      specX: 28,      
+      specY: 22,      
+      subSpecX: 72,   
+      subSpecY: 78,   
+      glintX: 35,     
+      wavePhase: 0,   
+      isLunar: false
+    };
+
+    let seedPhase = Math.random() * Math.PI * 2;
+    let lastCssWrite = 0;
+
+    const update = (dt, now) => {
+      state.wavePhase += dt * 2.1;
+      const t = now * 0.00028 + seedPhase;
+
+      const rawX = Math.sin(t) * 0.65 + Math.sin(t * 0.43 + 1.1) * 0.35;
+      const rawY = Math.cos(t * 0.71) * 0.5 + 0.5;
+
+      state.nx = CoreUtils.clamp(rawX * 0.72, -0.72, 0.72);
+      state.ny = -0.68 + rawY * 0.26;
+
+      state.specX = 50 + state.nx * 44;
+      state.specY = 50 + state.ny * 46;
+      state.subSpecX = 100 - state.specX;
+      state.subSpecY = 100 - state.specY;
+      state.glintX = 50 + state.nx * 46;
+
+      if (now - lastCssWrite >= 32) {
+        lastCssWrite = now;
+        rootStyle.setProperty("--light-x", state.specX.toFixed(1) + "%");
+        rootStyle.setProperty("--light-y", state.specY.toFixed(1) + "%");
+        rootStyle.setProperty("--sub-light-x", state.subSpecX.toFixed(1) + "%");
+        rootStyle.setProperty("--sub-light-y", state.subSpecY.toFixed(1) + "%");
+        rootStyle.setProperty("--light-nx", state.nx.toFixed(3));
+        rootStyle.setProperty("--light-ny", state.ny.toFixed(3));
+        rootStyle.setProperty("--light-glint-x", state.glintX.toFixed(1) + "%");
+      }
+    };
+
+    const init = () => {
+      CoreTheme.onChange((isDark) => {
+        state.isLunar = isDark;
+      });
+      CoreTicker.subscribe(update);
+    };
+
+    return {
+      init,
+      getState: () => state
+    };
+  })();
+
+  const CoreSensors = {
+    attachViewObserver: (el, { onEnter, onLeave, threshold = 0.15 } = {}) => {
+      if (!el) return;
+      if (typeof IntersectionObserver === "undefined") {
+        if (onEnter) onEnter();
+        return;
+      }
+      let isIn = false;
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((ent) => {
+          if (ent.isIntersecting && !isIn) {
+            isIn = true;
+            if (onEnter) onEnter();
+          } else if (!ent.isIntersecting && isIn) {
+            isIn = false;
+            if (onLeave) onLeave();
+          }
+        });
+      }, { threshold });
+      io.observe(el);
+    },
+
+    attachHoldDetector: (el, { ignoreSelector, onHoldStart, onHoldEnd } = {}) => {
+      if (!el) return;
+      let holding = false;
+      const start = (e) => {
+        if (ignoreSelector && e.target && e.target.closest(ignoreSelector)) return;
+        holding = true;
+        if (onHoldStart) onHoldStart(e);
+      };
+      const end = () => {
+        if (!holding) return;
+        holding = false;
+        if (onHoldEnd) onHoldEnd();
+      };
+      el.addEventListener("pointerdown", start);
+      window.addEventListener("pointerup", end);
+      window.addEventListener("pointercancel", end);
+    }
+  };
+
+  const CoreSpace = (() => {
+    const getPerspSquash = () => {
+      const raw = getComputedStyle(document.documentElement).getPropertyValue("--persp-squash").trim();
+      const val = parseFloat(raw);
+      return Number.isFinite(val) && val > 0 ? val : 0.11;
+    };
+
+    const solveMeniscus = ({ yLeft, yCenter, yRight, spanRadius, bodyBottomY, bodyRadius, scaleY = 1 }) => {
+
+      const effDiameter = Math.max(16, bodyRadius * 2 * scaleY);
+      const centerOffset = (scaleY - 1) * bodyRadius;
+      const actualBotY = bodyBottomY - centerOffset;
+
+      const submergedDepth = yCenter - actualBotY;
+      const submergedRatio = CoreUtils.clamp(submergedDepth / effDiameter, 0, 1);
+
+      const normDist = CoreUtils.clamp(Math.abs(submergedRatio - 0.5) * 2, 0, 1);
+      const chordRatio = Math.sqrt(Math.max(0.06, 1 - normDist * normDist));
+
+      const spanWidth = Math.max(8, spanRadius * 2);
+      const tiltDeg = Math.atan2(yRight - yLeft, spanWidth) * (180 / Math.PI);
+      const midChordY = (yLeft + yRight) * 0.5;
+      const bendPx = CoreUtils.clamp(yCenter - midChordY, -3.5, 3.5);
+
+      return {
+        submergedRatio,
+        meniscusPct: (1 - submergedRatio) * 100,
+        widthPct: chordRatio * 104,
+        tiltDeg,
+        bendPx
+      };
+    };
+
+    return {
+      getPerspSquash,
+      solveMeniscus
+    };
+  })();
+
+  window.CoreBase = {
+    utils: CoreUtils,
+    ticker: CoreTicker,
+    theme: CoreTheme,
+    light: CoreLight,
+    sensors: CoreSensors,
+    space: CoreSpace
+  };
+
+  CoreTheme.init();
+  CoreLight.init();
+
+})();
+</script>
+
+<style>
+
+  .glass-card.tank-frame {
+    position: relative;
+    margin-top: 40px;
+    border-radius: 28px;
+    background: var(--gl-tank-grad);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--gl-border);
+    box-shadow: 0 10px 26px rgba(30, 58, 95, 0.08);
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.985);
+    transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), background 0.45s ease;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .glass-card.tank-frame::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border-radius: 22px;
+    pointer-events: none;
+    z-index: 2;
+    border-top: 1.1px solid var(--gl-refract-line);
+    border-left: 1.1px solid var(--gl-refract-line);
+    border-right: 1px solid var(--gl-inset-rim);
+    border-bottom: 1.1px solid var(--gl-floor-rim);
+    box-shadow:
+      inset calc(var(--light-nx) * -7px) 4px 7px var(--gl-inset-crease),
+      inset calc(var(--light-nx) * -22px) 14px 26px var(--gl-inset-deep),
+      inset calc(var(--light-nx) * 5px) -2.5px 4px var(--gl-inset-rim),
+      inset 0 -3px 8px -2px var(--gl-floor-rim);
+  }
+
+  .glass-card.tank-frame::after {
+    content: "";
+    position: absolute;
+    left: 14%;
+    right: 14%;
+    bottom: -8px;
+    height: 15px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    background: radial-gradient(
+      ellipse 46% 58% at calc(100% - var(--light-glint-x)) 45%,
+      var(--gl-bottom-caustic) 0%,
+      var(--celestial-glow) 52%,
+      transparent 80%
+    );
+    filter: blur(2.2px);
+    opacity: 0.94;
+  }
+
+  .glass-card.tank-frame.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  .glass-card.tank-frame.is-filling::before {
+    box-shadow:
+      inset calc(var(--light-nx) * -7px) 4px 7px var(--gl-inset-crease),
+      inset calc(var(--light-nx) * -24px) 15px 28px var(--gl-inset-deep),
+      inset calc(var(--light-nx) * 5px) -2.5px 5px var(--gl-inset-rim),
+      inset 0 0 18px var(--celestial-glow);
+  }
+
+  .glass-card.tank-frame.is-full::before {
+    box-shadow:
+      inset calc(var(--light-nx) * -7px) 4px 7px var(--gl-inset-crease),
+      inset calc(var(--light-nx) * -22px) 14px 26px var(--gl-inset-deep),
+      inset 0 0 26px rgba(0, 240, 255, 0.38);
+  }
+
+  .tank-clip-box {
+    position: absolute;
+    inset: 6px;
+    border-radius: 22px;
+    overflow: hidden;
+    pointer-events: none;
+    background: rgba(230, 247, 251, 0.08);
+  }
+
+  html.dark .tank-clip-box {
+    background: rgba(2, 6, 23, 0.42);
+  }
+
+  .liquid-fill {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 0%;
+    background:
+      radial-gradient(ellipse 65% 45% at var(--light-glint-x) 42%, var(--liq-mint-glow) 0%, transparent 72%),
+      linear-gradient(180deg, var(--liq-top) 0%, var(--liq-bot) 100%);
+    transition: background 0.55s ease;
+    will-change: height;
+  }
+
+  .water-back-rim {
+    position: absolute;
+    left: 2%;
+    right: 2%;
+    top: calc(-42px * var(--persp-squash, 0.11));
+    height: 1px;
+    pointer-events: none;
+    z-index: 2;
+    background: linear-gradient(90deg, transparent 0%, var(--surface-rim-color) 50%, transparent 100%);
+    opacity: 0.32;
+  }
+
+  .liquid-god-rays {
+    position: absolute;
+    inset: 0 -20%;
+    pointer-events: none;
+    z-index: 1;
+    mix-blend-mode: screen;
+    transform-origin: 50% 0%;
+    transform: skewX(calc(var(--light-nx) * -26deg));
+    background:
+      radial-gradient(ellipse 36% 6px at 32% 10%, var(--caustic-net) 0%, transparent 75%),
+      radial-gradient(ellipse 42% 7px at 68% 18%, var(--caustic-net) 0%, transparent 75%),
+      linear-gradient(
+        90deg,
+        transparent 18%,
+        var(--caustic-net) 28%,
+        transparent 38%,
+        transparent 48%,
+        var(--caustic-net) 56%,
+        transparent 66%,
+        transparent 74%,
+        var(--caustic-net) 80%,
+        transparent 88%
+      );
+    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.24) 55%, transparent 96%);
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.24) 55%, transparent 96%);
+    opacity: 0.48;
+    animation: godRayDrift 5.6s ease-in-out infinite alternate;
+  }
+
+  @keyframes godRayDrift {
+    0% { opacity: 0.36; }
+    100% { opacity: 0.64; }
+  }
+
+  .liquid-caustic-net {
+    position: absolute;
+    left: 2%;
+    right: 2%;
+    bottom: 1px;
+    height: 22%;
+    border-radius: 0 0 20px 20px;
+    pointer-events: none;
+    z-index: 2;
+    mix-blend-mode: screen;
+    background:
+      radial-gradient(ellipse 30% 42% at 26% 78%, var(--caustic-net) 0%, transparent 70%),
+      radial-gradient(ellipse 36% 46% at 54% 84%, var(--caustic-net) 0%, transparent 72%),
+      radial-gradient(ellipse 28% 40% at 78% 76%, var(--caustic-net) 0%, transparent 68%),
+      linear-gradient(180deg, transparent 0%, var(--caustic-shadow) 65%, var(--caustic-net) 100%);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.45) 45%, rgba(0, 0, 0, 0.95) 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.45) 45%, rgba(0, 0, 0, 0.95) 100%);
+    opacity: 0.56;
+    animation: causticFloorShimmer 4.6s ease-in-out infinite alternate;
+  }
+
+  @keyframes causticFloorShimmer {
+    0% { opacity: 0.38; transform: translateX(-4px); }
+    100% { opacity: 0.72; transform: translateX(4px); }
+  }
+
+  .liquid-grain-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0.04;
+    filter: url(#filmGrainFilter);
+  }
+
+  .liquid-fill::before {
+    content: "";
+    position: absolute;
+    left: 1%;
+    right: 1%;
+    top: -3.5px;
+    height: 1.2px;
+    pointer-events: none;
+    z-index: 3;
+    background: linear-gradient(
+      90deg,
+      var(--stain-color) 0%,
+      var(--stain-color) 18%,
+      transparent 24%,
+      transparent 38%,
+      var(--stain-color) 46%,
+      var(--stain-color) 64%,
+      transparent 72%,
+      var(--stain-color) 85%,
+      var(--stain-color) 100%
+    );
+    opacity: 0.65;
+  }
+
+  .water-wave-svg {
+    position: absolute;
+    left: 0;
+    top: -18px;
+    width: 100%;
+    height: 36px;
+    z-index: 4;
+    pointer-events: none;
+    overflow: visible;
+  }
+
+  .water-wave-fill {
+    fill: var(--liq-top);
+    opacity: 0.55;
+  }
+
+  .water-wave-rim {
+    fill: none;
+    stroke: url(#waterlineStoryGrad);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    animation: waterlineGlowBreath 4.5s ease-in-out infinite alternate;
+  }
+
+  .water-wave-subrim {
+    fill: none;
+    stroke: var(--surface-dark-rim);
+    stroke-width: 0.95;
+    stroke-linecap: round;
+    opacity: 0.72;
+  }
+
+  @keyframes waterlineGlowBreath {
+    0% { opacity: 0.65; }
+    100% { opacity: 0.98; }
+  }
+
+  .liquid-fill::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -1.5px;
+    height: 10px;
+    z-index: 4;
+    pointer-events: none;
+    background: radial-gradient(ellipse 26% 2px at var(--light-glint-x) 1.5px, var(--surface-rim-color) 0%, transparent 80%);
+    animation: waterlineGlowBreath 4.5s ease-in-out infinite alternate;
+  }
+
+  .water-droplet {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--celestial-spec);
+    box-shadow: 0 0 5px var(--celestial-glow);
+    pointer-events: none;
+    animation: dropletFly 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes dropletFly {
+    0% { opacity: 0.9; transform: translate3d(0, 0, 0) scale(1); }
+    55% { opacity: 0.75; transform: translate3d(var(--dx, 10px), var(--dy, -16px), 0) scale(0.88); }
+    100% { opacity: 0; transform: translate3d(calc(var(--dx, 10px) * 1.4), 6px, 0) scale(0.3); }
+  }
+
+  .ambient-micro-bubble {
+    position: absolute;
+    bottom: 6px;
+    left: 0;
+    font-family: 'VT323', monospace;
+    font-size: 10px;
+    line-height: 1;
+    color: var(--gl-txt);
+    text-shadow: 0 0 5px var(--celestial-glow);
+    pointer-events: none;
+    will-change: transform, opacity;
+    animation: digitBubbleRise 3.2s linear forwards;
+  }
+
+  @keyframes digitBubbleRise {
+    0% { opacity: 0; transform: translate3d(var(--start-x, 20px), 0, 0) scale(0.85); }
+    18% { opacity: 0.50; }
+    65% { opacity: 0.42; transform: translate3d(calc(var(--start-x, 20px) + var(--sway, 4px)), calc(var(--rise-h, 60px) * -0.65), 0) scale(1); }
+    100% { opacity: 0; transform: translate3d(calc(var(--start-x, 20px) - var(--sway, 4px) * 0.5), calc(var(--rise-h, 60px) * -1), 0) scale(0.95); }
+  }
+
+  .tank-stage {
+    position: absolute;
+    inset: 6px;
+    pointer-events: none;
+  }
+
+  .water-node {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'VT323', monospace;
+    color: var(--gl-txt);
+    text-shadow: 0 1px 2px var(--gl-txt-shadow);
+    white-space: pre;
+    z-index: 3;
+    pointer-events: auto;
+    will-change: transform, opacity;
+  }
+
+  .water-node.is-underwater-typing .node-core,
+  .water-node.is-underwater-typing .node-tail {
+    text-shadow:
+      -0.8px 0 2px rgba(56, 189, 248, 0.55),
+      0.8px 0 2px rgba(232, 121, 249, 0.35),
+      0 0 8px rgba(125, 211, 252, 0.45);
+  }
+
+  .bubble-sphere {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 38px;
+    height: 38px;
+
+    padding: 0 8px;
+    border-radius: var(--bubble-shape, 50%);
+    flex-shrink: 0;
+    transition: border-radius 0.16s ease-out;
+  }
+
+  .bubble-film {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0;
+    transform: rotate(var(--anti-rot, 0deg)) scale(0.6);
+    background:
+      radial-gradient(ellipse 68% 16% at 50% var(--drain-y, -30%),
+        var(--surface-rim-color) 0%,
+        transparent 78%),
+      radial-gradient(circle at calc(var(--light-x) + var(--light-nx) * -14%) calc(var(--light-y) + var(--light-ny) * -14%),
+        transparent 55%,
+        var(--cmy-cyan) 62%,
+        var(--celestial-spec) 68%,
+        var(--cmy-yellow) 74%,
+        transparent 79%),
+      radial-gradient(ellipse 32% 15% at var(--sub-light-x) var(--sub-light-y),
+        var(--celestial-sub-spec) 0%,
+        var(--cmy-magenta) 46%,
+        transparent 78%),
+      conic-gradient(from 210deg at 50% 50%,
+        var(--cmy-cyan) 0deg,
+        var(--cmy-cyan) 140deg,
+        var(--cmy-magenta) 210deg,
+        var(--cmy-magenta) 285deg,
+        var(--cmy-yellow) 322deg,
+        var(--cmy-cyan) 360deg);
+    -webkit-mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.10) 0%, rgba(0, 0, 0, 0.16) 64%, rgba(0, 0, 0, 1) 86%);
+    mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.10) 0%, rgba(0, 0, 0, 0.16) 64%, rgba(0, 0, 0, 1) 86%);
+    border: 1px solid var(--bubble-rim-edge);
+    box-shadow:
+      inset calc(var(--light-nx) * 3px) calc(var(--light-ny) * 3px) 4px var(--celestial-spec),
+      inset calc(var(--light-nx) * -2.5px) calc(var(--light-ny) * -2.5px) 4px var(--cmy-cyan);
+    transition: opacity 0.24s ease;
+  }
+
+  .bubble-submerged-tint {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    z-index: 2;
+    pointer-events: none;
+    opacity: var(--tint-alpha, 0);
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      transparent calc(var(--meniscus-y, 0%) - 1.5%),
+      var(--underwater-tint) calc(var(--meniscus-y, 0%) + 1.5%),
+      var(--underwater-shadow) 100%
+    );
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, transparent var(--meniscus-y, 0%), #000 var(--meniscus-y, 0%), #000 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, transparent var(--meniscus-y, 0%), #000 var(--meniscus-y, 0%), #000 100%);
+    backdrop-filter: brightness(var(--underwater-bright, 1));
+    -webkit-backdrop-filter: brightness(var(--underwater-bright, 1));
+  }
+
+  .bubble-waterline {
+    position: absolute;
+    left: 50%;
+    width: var(--meniscus-w, 100%);
+    top: calc(var(--meniscus-y, 50%) - calc(20px * var(--persp-squash, 0.11)));
+    height: calc(40px * var(--persp-squash, 0.11));
+    z-index: 4;
+    pointer-events: none;
+    opacity: var(--waterline-alpha, 0);
+    transform: translate3d(-50%, calc(var(--meniscus-bend, 0px) * -0.5), 0) rotate(calc(var(--anti-rot, 0deg) + var(--wave-tilt, 0deg)));
+    transform-origin: 50% 50%;
+  }
+
+  .bubble-waterline::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border-bottom: 1.15px solid var(--surface-rim-color);
+    border-top: 0.55px solid rgba(255, 255, 255, 0.42);
+    box-shadow: 0 1px 3px rgba(125, 211, 252, 0.35);
+  }
+
+  .bubble-waterline::after {
+    content: "";
+    position: absolute;
+    left: -34%;
+    right: -34%;
+    top: -1px;
+    height: calc(54px * var(--persp-squash, 0.11));
+    border-radius: 50%;
+    opacity: var(--ripple-alpha, 0);
+    transform: scale(var(--ripple-scale, 0.85), calc(var(--ripple-scale, 0.85) * 0.92));
+    background: radial-gradient(
+      ellipse 50% 50% at 50% 50%,
+      transparent 56%,
+      var(--surface-rim-color) 72%,
+      var(--cmy-cyan) 82%,
+      transparent 94%
+    );
+  }
+
+  .water-node.is-falling-bubble .bubble-film,
+  .water-node.is-bubble .bubble-film {
+    opacity: var(--film-clarity, 1);
+    transform: rotate(var(--anti-rot, 0deg)) scale(1);
+    filter: brightness(calc(0.84 + var(--film-clarity, 1) * 0.20)) saturate(calc(0.55 + var(--film-clarity, 1) * 0.48));
+    animation: organicWaterMembrane 4.4s ease-in-out infinite alternate;
+  }
+
+  .water-node.is-squeezing .bubble-sphere {
+    transform: scale(0.74, 0.78);
+    transition: transform 0.13s cubic-bezier(0.55, 0.05, 0.68, 0.19);
+  }
+
+  .water-node.is-bursting .bubble-film,
+  .water-node.is-bursting .bubble-submerged-tint {
+    opacity: 0 !important;
+    transform: rotate(var(--anti-rot, 0deg)) scale(1.62);
+    transition: transform 0.30s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.24s ease-out;
+  }
+
+  @keyframes organicWaterMembrane {
+    0% { border-radius: 47% 53% 51% 49% / 49% 47% 53% 51%; }
+    50% { border-radius: 52% 48% 47% 53% / 51% 52% 48% 49%; }
+    100% { border-radius: 49% 51% 53% 47% / 48% 49% 51% 52%; }
+  }
+
+  .node-core {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: pre;
+    flex-shrink: 0;
+  }
+
+  .water-node.is-burst-born .node-core {
+    animation: coreBirthPop 0.36s cubic-bezier(0.16, 1.35, 0.3, 1) forwards;
+  }
+
+  @keyframes coreBirthPop {
+    0% { opacity: 0; transform: scale(0.28); filter: blur(3px); }
+    60% { opacity: 1; transform: scale(1.16); filter: blur(0px); }
+    100% { opacity: 1; transform: scale(1); filter: blur(0px); }
+  }
+
+  .node-tail {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    margin-left: 6px;
+    white-space: pre;
+  }
+
+  .liquid-char {
+    display: inline-block;
+    white-space: pre;
+    transform-origin: 50% 60%;
+    animation:
+      charLiquidPop 0.34s cubic-bezier(0.16, 1.32, 0.3, 1) forwards,
+      charWaterFloat 2.6s ease-in-out infinite alternate;
+    animation-delay: 0s, var(--float-delay, 0s);
+  }
+
+  @keyframes charLiquidPop {
+    0% { opacity: 0; transform: scale(0.28, 0.42) translateY(3px); filter: blur(2.5px); }
+    62% { opacity: 1; transform: scale(1.12, 0.92) translateY(-1px); filter: blur(0px); }
+    100% { opacity: 1; transform: scale(1, 1) translateY(0px); filter: blur(0px); }
+  }
+
+  @keyframes charWaterFloat {
+    0% { transform: translate3d(0, -1.6px, 0) rotate(-1.5deg); }
+    100% { transform: translate3d(0, 1.8px, 0) rotate(1.5deg); }
+  }
+
+  .cursor {
+    display: inline-block;
+    width: 2.5px;
+    height: 1.05em;
+    background-color: var(--gl-txt);
+    margin-left: 3px;
+    vertical-align: middle;
+    animation: cursorBlink 0.8s infinite;
+  }
+
+  @keyframes cursorBlink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+  .water-node.is-bubble {
+    font-size: 16px !important;
+    cursor: pointer;
+  }
+
+  .water-node.is-bubble .bubble-sphere {
+    min-width: 40px;
+    height: 38px;
+    padding: 0 10px;
+  }
+
+  .water-node.is-bubble::after {
+    content: "";
+    position: absolute;
+    inset: -7px;
+    border-radius: 999px;
+  }
+
+  .water-node.is-bubble .node-tail { display: none; }
+
+  .burst-spark {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 4;
+    background: radial-gradient(circle at 32% 30%, var(--celestial-spec) 0%, var(--cmy-cyan) 65%, transparent 100%);
+    border: 0.6px solid rgba(255, 255, 255, 0.65);
+    box-shadow: 0 0 6px rgba(125, 211, 252, 0.55);
+    will-change: transform, opacity;
+  }
+
+  .typing-micro-bubble {
+    position: absolute;
+    width: 4.5px;
+    height: 4.5px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 4;
+    background: radial-gradient(circle at 35% 35%, #ffffff 0%, var(--cmy-cyan) 75%, transparent 100%);
+    box-shadow: 0 0 4px rgba(125, 211, 252, 0.6);
+    animation: typingBubbleRise 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes typingBubbleRise {
+    0% { opacity: 0.85; transform: translate3d(0, 0, 0) scale(0.6); }
+    40% { opacity: 0.75; transform: translate3d(var(--tx, 4px), -14px, 0) scale(1.05); }
+    100% { opacity: 0; transform: translate3d(calc(var(--tx, 4px) * -0.6), -34px, 0) scale(0.8); }
+  }
+
+  .water-node.is-liquefying {
+    filter: url(#liquidMetaballFilter);
+  }
+
+  .water-node.is-liquefying .liquid-char {
+    animation: none !important;
+    transform: scale(1.18, 1.12);
+    filter: blur(1.4px);
+    transition: transform 0.22s ease-in, filter 0.22s ease-in;
+  }
+
+  .water-node.is-imploding .node-tail {
+    transform-origin: left center;
+    transform: translateX(-18px) scaleX(0.12) scaleY(1.35);
+    opacity: 0;
+    transition: transform 0.34s cubic-bezier(0.68, 0.02, 0.88, 0.25), opacity 0.28s ease-in;
+  }
+
+  .bottle-popover {
+    position: absolute;
+    bottom: calc(100% + 9px);
+    left: 50%;
+    transform: translateX(-50%) translateY(6px) scale(0.92);
+    padding: 7px 13px;
+    border-radius: 14px;
+    background: var(--gl-bottle-bg);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--gl-border);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    color: var(--gl-txt);
+    font-family: 'VT323', monospace;
+    font-size: 16px;
+    line-height: 1.4;
+    white-space: pre;
+    max-width: 84vw;
+    overflow-x: auto;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 30;
+    transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .water-node.is-bubble.open-down .bottle-popover {
+    bottom: auto;
+    top: calc(100% + 9px);
+    transform: translateX(-50%) translateY(-6px) scale(0.92);
+  }
+
+  .water-node.is-bubble.is-expanded {
+    z-index: 35;
+  }
+
+  .water-node.is-bubble.is-expanded .bubble-film {
+    animation-play-state: paused;
+    box-shadow: 0 0 14px var(--celestial-glow);
+  }
+
+  .water-node.is-bubble.is-expanded .bottle-popover {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+
+  .gl-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(15, 23, 42, 0.08);
+    backdrop-filter: blur(2.5px);
+    -webkit-backdrop-filter: blur(2.5px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+  }
+
+  .gl-modal-backdrop.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .gl-modal-card {
+    max-width: min(88vw, 380px);
+    padding: 28px 26px;
+    border-radius: 28px;
+    background: var(--gl-modal-bg);
+    backdrop-filter: blur(14px) saturate(165%);
+    -webkit-backdrop-filter: blur(14px) saturate(165%);
+    border-top: 1.2px solid rgba(255, 255, 255, 0.82);
+    border-left: 1.2px solid rgba(255, 255, 255, 0.72);
+    border-right: 0.8px solid rgba(255, 255, 255, 0.25);
+    border-bottom: 0.8px solid rgba(255, 255, 255, 0.25);
+    box-shadow:
+      0 20px 50px rgba(0, 0, 0, 0.16),
+      inset 0 1px 1px rgba(255, 255, 255, 0.75);
+    text-align: center;
+    color: var(--gl-txt);
+    text-shadow: 0 1px 2px var(--gl-txt-shadow);
+    transform: translateY(14px) scale(0.95);
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .gl-modal-backdrop.show .gl-modal-card {
+    transform: translateY(0) scale(1);
+  }
+
+  .gl-modal-title {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+  }
+
+  .gl-modal-body {
+    font-size: 14px;
+    line-height: 1.65;
+    opacity: 0.92;
+  }
+
+</style>
+
+<svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+  <defs>
+
+    <filter id="liquidMetaballFilter" x="-25%" y="-35%" width="150%" height="170%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="2.6" result="blur" />
+      <feColorMatrix in="blur" mode="matrix" values="
+        1 0 0 0 0
+        0 1 0 0 0
+        0 0 1 0 0
+        0 0 0 16 -6" result="metaball" />
+      <feComposite in="SourceGraphic" in2="metaball" operator="atop" />
+    </filter>
+
+    <filter id="filmGrainFilter">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+
+    <linearGradient id="waterlineStoryGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="var(--surface-rim-color)" stop-opacity="0.92" />
+      <stop offset="28%" stop-color="var(--surface-rim-color)" stop-opacity="0.22" />
+      <stop offset="38%" stop-color="var(--surface-rim-color)" stop-opacity="0.96" />
+      <stop offset="68%" stop-color="var(--surface-dark-rim)" stop-opacity="0.72" />
+      <stop offset="88%" stop-color="var(--surface-rim-color)" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="var(--surface-rim-color)" stop-opacity="0.95" />
+    </linearGradient>
+  </defs>
+</svg>
+
+<section class="glass-card tank-frame" id="unlockBadge" aria-label="互動水槽卡片">
+  <div class="tank-clip-box" id="tankClipBox">
+    <div class="liquid-fill" id="liquidFill">
+      <div class="water-back-rim"></div>
+      <div class="liquid-god-rays"></div>
+      <div class="liquid-caustic-net"></div>
+      <div class="liquid-grain-overlay"></div>
+    </div>
+  </div>
+  <div class="tank-stage" id="tankStage"></div>
+</section>
+
+<div class="gl-modal-backdrop" id="glModal" role="dialog" aria-modal="true">
+  <div class="gl-modal-card">
+    <div class="gl-modal-title">🕸️🪡🪐🌠🌌</div>
+    <div class="gl-modal-body">
+      Within every bubble lies an unfinished thought…<br><br>
+      …Every bubble captures a lingering thought<br><br>
+      每一顆氣泡都封存著一段未說完的思緒。
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const { utils, ticker, light, sensors } = window.CoreBase;
+
+  const STAGE_CONFIG = {
+    lines: [
+      "[ 🦋 ] ♡ ⇢ 🌱 ⇢ 💻 ⇢ 🪨 ⇢ ⚙️ ⇠💭",
+      "[ 🪞 ] Wrang elin, a new nam. 🕯️",
+      "🎶 ···《The Sound of Silence》···"
+    ],
+    dropFallMs: 560,
+    settlePauseMs: 1150,
+    typingSpeed: 175,
+    readHoldMs: 1850,
+    stepPauseMs: 550,
+    baseSinkDepth: 16,
+    maxExtraSink: 24
+  };
+
+  const LIQUID_CFG = {
+    baseLevel: 28,
+    maxIdleLevel: 76,
+    stepSmooth: 3.6,
+    bubbleRiseSmooth: 1.75,
+    submergedOffset: -19,
+    holdFillSec: 2.0,
+    dropSec: 1.15
+  };
+
+  const badgeEl = document.getElementById("unlockBadge");
+  const clipBoxEl = document.getElementById("tankClipBox");
+  const liquidEl = document.getElementById("liquidFill");
+  const stageEl = document.getElementById("tankStage");
+  const modalEl = document.getElementById("glModal");
+
+  let lockedTankWidth = 320;
+  let lockedTankHeight = 195;
+  let unifiedFontSize = 24;
+  let maxLineChars = 15;
+
+  const parseBubbleSegment = (rawText) => {
+    const clean = rawText.replace(/^\s+/, "");
+    const colonMatch = clean.match(/^(.+?)(?:::|：：)\s*(.*)$/s);
+    if (colonMatch) return { hasBubble: true, core: colonMatch[1].trim(), rest: colonMatch[2] };
+
+    const bracketMatch = clean.match(/^(\[\s*[^\]]+\s*\])\s*(.*)$/s);
+    if (bracketMatch) return { hasBubble: true, core: bracketMatch[1], rest: bracketMatch[2] };
+
+    try {
+      const emojiMatch = clean.match(/^([\p{Extended_Pictographic}\uFE0F\u200D]+)\s*(.*)$/su);
+      if (emojiMatch) return { hasBubble: true, core: emojiMatch[1], rest: emojiMatch[2] };
+    } catch (e) {
+      const fallbackMatch = clean.match(/^([^\w\s\u4e00-\u9fa5]+)\s*(.*)$/s);
+      if (fallbackMatch) return { hasBubble: true, core: fallbackMatch[1], rest: fallbackMatch[2] };
+    }
+    return { hasBubble: false, core: "", rest: clean };
+  };
+
+  const measureTextWidth = (text, fontSize) => {
+    const ruler = document.createElement("span");
+    ruler.style.cssText =
+      "position:fixed;visibility:hidden;white-space:pre;font-family:'VT323',monospace;font-size:" +
+      fontSize + "px;letter-spacing:0.5px;";
+    ruler.textContent = text;
+    document.body.appendChild(ruler);
+    const w = ruler.getBoundingClientRect().width;
+    ruler.remove();
+    return w;
+  };
+
+  const measureAndLockTank = () => {
+    if (!badgeEl) return;
+    let maxChars = 12;
+    let maxSubLines = 1;
+
+    STAGE_CONFIG.lines.forEach((raw) => {
+      const p = parseBubbleSegment(raw);
+      const combined = (p.hasBubble ? p.core + " " : "") + p.rest;
+      const splitLines = combined.split("\n");
+      if (splitLines.length > maxSubLines) maxSubLines = splitLines.length;
+      splitLines.forEach((sub) => {
+        const len = Array.from(sub).length;
+        if (len > maxChars) maxChars = len;
+      });
+    });
+
+    maxLineChars = maxChars;
+    const maxScreenW = Math.min(window.innerWidth * 0.92, 580);
+    const availTextW = maxScreenW - 56;
+    unifiedFontSize = utils.clamp(Math.floor(availTextW / (maxChars * 0.60)), 15, 27);
+
+    const measuredTextW = measureTextWidth("M".repeat(maxChars), unifiedFontSize);
+    const minBubblesRowW = STAGE_CONFIG.lines.length * 56 + 48;
+    lockedTankWidth = Math.min(maxScreenW, Math.max(240, minBubblesRowW, Math.ceil(measuredTextW + 64)));
+    lockedTankHeight = Math.max(200, 140 + maxSubLines * Math.ceil(unifiedFontSize * 1.45));
+
+    badgeEl.style.width = lockedTankWidth + "px";
+    badgeEl.style.height = lockedTankHeight + "px";
+  };
+
+  let physicsBodies = [];
+
+  const triggerRealWaterSplash = (impactX, waterSurfacePxFromBottom, weightRatio) => {
+    if (!clipBoxEl) return;
+
+    const clampedX = utils.clamp(impactX, 20, lockedTankWidth - 20);
+    const impactBottom = Math.max(8, waterSurfacePxFromBottom);
+    const splashScale = 0.85 + weightRatio * 0.45;
+    const arcs = [
+      { dx: (-13 * splashScale).toFixed(1) + "px", dy: (-16 * splashScale).toFixed(1) + "px" },
+      { dx: (14 * splashScale).toFixed(1) + "px", dy: (-15 * splashScale).toFixed(1) + "px" },
+      { dx: (-3 * splashScale).toFixed(1) + "px", dy: (-21 * splashScale).toFixed(1) + "px" }
+    ];
+
+    arcs.forEach((arc) => {
+      const drop = document.createElement("span");
+      drop.className = "water-droplet";
+      drop.style.left = clampedX + "px";
+      drop.style.bottom = impactBottom + "px";
+      drop.style.setProperty("--dx", arc.dx);
+      drop.style.setProperty("--dy", arc.dy);
+      clipBoxEl.appendChild(drop);
+      setTimeout(() => drop.remove(), 700);
+    });
+  };
+
+  const applyDropCollisionPhysics = (dropCenterX, dropRadius, waterBottomPx, weightRatio) => {
+    let deflectX = 0;
+    physicsBodies.forEach((body) => {
+      if (!body.isBubble || body.isExpanded) return;
+      const distX = body.x - dropCenterX;
+      const distY = Math.abs(body.y - waterBottomPx);
+      const minContactDist = body.radius + dropRadius + 8;
+
+      if (Math.abs(distX) < minContactDist && distY < 48) {
+        const pushDir = Math.abs(distX) < 3 ? (Math.random() < 0.5 ? -1 : 1) : Math.sign(distX);
+        const overlapRatio = 1 - Math.abs(distX) / minContactDist;
+        const impulse = (52 + overlapRatio * 60) * (0.85 + weightRatio * 0.35);
+
+        body.vx += pushDir * impulse;
+        body.vy -= (36 + overlapRatio * 30) * (0.85 + weightRatio * 0.35);
+        body.rotVel += pushDir * (38 + overlapRatio * 34);
+        deflectX -= pushDir * (11 + overlapRatio * 13);
+      }
+    });
+    return deflectX;
+  };
+
+  const WAVE_NODES = 48;
+  const waveHeights = new Float32Array(WAVE_NODES);
+  const waveVels = new Float32Array(WAVE_NODES);
+  let waveSvgEl = null;
+  let waveFillPathEl = null;
+  let waveRimPathEl = null;
+  let waveSubRimPathEl = null;
+
+  const ensureWaterWaveSvg = () => {
+    if (!waveSvgEl && liquidEl) {
+      const ns = "http://" + "www.w3.org/2000/svg";
+      waveSvgEl = document.createElementNS(ns, "svg");
+      waveSvgEl.setAttribute("class", "water-wave-svg");
+      waveSvgEl.setAttribute("preserveAspectRatio", "none");
+
+      waveFillPathEl = document.createElementNS(ns, "path");
+      waveFillPathEl.setAttribute("class", "water-wave-fill");
+
+      waveSubRimPathEl = document.createElementNS(ns, "path");
+      waveSubRimPathEl.setAttribute("class", "water-wave-subrim");
+
+      waveRimPathEl = document.createElementNS(ns, "path");
+      waveRimPathEl.setAttribute("class", "water-wave-rim");
+
+      waveSvgEl.appendChild(waveFillPathEl);
+      waveSvgEl.appendChild(waveSubRimPathEl);
+      waveSvgEl.appendChild(waveRimPathEl);
+      liquidEl.appendChild(waveSvgEl);
+    }
+  };
+
+  const getBubbleCapillaryPull = (x, baseWaterY) => {
+    let pull = 0;
+    for (let i = 0; i < physicsBodies.length; i++) {
+      const b = physicsBodies[i];
+      if (!b.isBubble) continue;
+      const distFromSurface = Math.abs((b.y + b.radius) - baseWaterY);
+      if (distFromSurface < b.radius * 1.15) {
+        const dx = Math.abs(x - b.x);
+        const pullSpan = b.radius * 1.45;
+        if (dx < pullSpan) {
+          const immersionFactor = 1 - distFromSurface / (b.radius * 1.15);
+          const arch = Math.cos((dx / pullSpan) * (Math.PI * 0.5));
+          pull += Math.pow(arch, 1.5) * immersionFactor * 1.85;
+        }
+      }
+    }
+    return pull;
+  };
+
+  const getNaturalBreathAndMeniscus = (x, innerWidth, wavePhase, baseWaterY = 0) => {
+    const slowBreathPhase = wavePhase * 0.58;
+    const deepBreath = Math.sin(slowBreathPhase + x * 0.014) * 1.35;
+    const microBreeze = Math.sin(wavePhase * 1.9 + x * 0.085) * 0.32;
+
+    const distFromEdge = Math.min(x, Math.max(0, innerWidth - x));
+    const meniscusZone = 16;
+    let capillaryLift = 0;
+    if (distFromEdge < meniscusZone) {
+      const t = 1 - distFromEdge / meniscusZone;
+      const delayedBreath = Math.sin(slowBreathPhase - 0.25) * 0.55;
+      capillaryLift = Math.pow(t, 2.2) * (2.8 + delayedBreath);
+    }
+
+    const bubblePull = baseWaterY > 0 ? getBubbleCapillaryPull(x, baseWaterY) : 0;
+    return deepBreath + microBreeze + capillaryLift + bubblePull;
+  };
+
+  const TankWorldField = {
+    getInnerSize: () => ({
+      width: Math.max(40, lockedTankWidth - 12),
+      height: Math.max(40, lockedTankHeight - 12)
+    }),
+
+    getBaseWaterY: (levelPct) => (levelPct / 100) * Math.max(40, lockedTankHeight - 12),
+
+    disturb: (innerX, radiusPx, impulse) => {
+      const innerWidth = Math.max(40, lockedTankWidth - 12);
+      const segW = innerWidth / (WAVE_NODES - 1);
+      for (let i = 0; i < WAVE_NODES; i++) {
+        const nodeX = i * segW;
+        const dist = Math.abs(nodeX - innerX);
+        if (dist < radiusPx) {
+          const falloff = Math.cos((dist / radiusPx) * (Math.PI * 0.5));
+          waveVels[i] += impulse * falloff;
+        }
+      }
+    },
+
+    getSurfaceYAt: (innerX, baseWaterY, wavePhase) => {
+      const innerWidth = Math.max(40, lockedTankWidth - 12);
+      const clampedX = utils.clamp(innerX, 0, innerWidth);
+      const segW = innerWidth / (WAVE_NODES - 1);
+      const idx = utils.clamp(Math.floor(clampedX / segW), 0, WAVE_NODES - 2);
+      const frac = utils.clamp((clampedX - idx * segW) / segW, 0, 1);
+      const elasticOffset = utils.lerp(waveHeights[idx], waveHeights[idx + 1], frac);
+      return baseWaterY + elasticOffset + getNaturalBreathAndMeniscus(clampedX, innerWidth, wavePhase, baseWaterY);
+    },
+
+    sampleThreePoints: (centerX, spanRadius, baseWaterY, wavePhase) => ({
+      yLeft: TankWorldField.getSurfaceYAt(centerX - spanRadius, baseWaterY, wavePhase),
+      yCenter: TankWorldField.getSurfaceYAt(centerX, baseWaterY, wavePhase),
+      yRight: TankWorldField.getSurfaceYAt(centerX + spanRadius, baseWaterY, wavePhase)
+    }),
+
+    stepWave: (dt, wavePhase, baseWaterY = 0) => {
+      ensureWaterWaveSvg();
+      if (!waveSvgEl) return;
+
+      const tension = 135;
+      const damping = 4.6;
+      const spread = 0.26;
+
+      for (let i = 0; i < WAVE_NODES; i++) {
+        const acc = -tension * waveHeights[i] - damping * waveVels[i];
+        waveVels[i] += acc * dt;
+        waveHeights[i] += waveVels[i] * dt;
+      }
+
+      for (let pass = 0; pass < 2; pass++) {
+        for (let i = 0; i < WAVE_NODES; i++) {
+          if (i > 0) {
+            const dLeft = spread * (waveHeights[i] - waveHeights[i - 1]);
+            waveVels[i - 1] += dLeft * 60 * dt;
+          }
+          if (i < WAVE_NODES - 1) {
+            const dRight = spread * (waveHeights[i] - waveHeights[i + 1]);
+            waveVels[i + 1] += dRight * 60 * dt;
+          }
+        }
+      }
+
+      const innerWidth = Math.max(40, lockedTankWidth - 12);
+      const segW = innerWidth / (WAVE_NODES - 1);
+      const midY = 18;
+      let rimD = "";
+      let subRimD = "";
+
+      for (let i = 0; i < WAVE_NODES; i++) {
+        const x = i * segW;
+        const nat = getNaturalBreathAndMeniscus(x, innerWidth, wavePhase, baseWaterY);
+        const y = midY - (waveHeights[i] + nat);
+        const subY = y + 1.6;
+        if (i === 0) {
+          rimD += "M " + x.toFixed(1) + " " + y.toFixed(1);
+          subRimD += "M " + x.toFixed(1) + " " + subY.toFixed(1);
+        } else {
+          const prevX = (i - 1) * segW;
+          const prevNat = getNaturalBreathAndMeniscus(prevX, innerWidth, wavePhase, baseWaterY);
+          const prevY = midY - (waveHeights[i - 1] + prevNat);
+          const cx = ((prevX + x) * 0.5).toFixed(1);
+          const cy = ((prevY + y) * 0.5).toFixed(1);
+          rimD += " Q " + prevX.toFixed(1) + " " + prevY.toFixed(1) + " " + cx + " " + cy;
+          subRimD += " Q " + prevX.toFixed(1) + " " + (prevY + 1.6).toFixed(1) + " " + cx + " " + (Number(cy) + 1.6).toFixed(1);
+        }
+      }
+
+      const lastNat = getNaturalBreathAndMeniscus(innerWidth, innerWidth, wavePhase, baseWaterY);
+      const lastY = (midY - (waveHeights[WAVE_NODES - 1] + lastNat)).toFixed(1);
+      rimD += " L " + innerWidth.toFixed(1) + " " + lastY;
+      subRimD += " L " + innerWidth.toFixed(1) + " " + (Number(lastY) + 1.6).toFixed(1);
+
+      const fillD = rimD + " L " + innerWidth.toFixed(1) + " 36 L 0 36 Z";
+      waveRimPathEl.setAttribute("d", rimD);
+      waveSubRimPathEl.setAttribute("d", subRimD);
+      waveFillPathEl.setAttribute("d", fillD);
+    }
+  };
+
+  const createWaterNodeElement = (parsed, fontSize) => {
+    const node = document.createElement("div");
+    node.className = "water-node";
+    node.style.fontSize = fontSize + "px";
+
+    const sphereSpan = document.createElement("div");
+    sphereSpan.className = "bubble-sphere";
+
+    const filmSpan = document.createElement("span");
+    filmSpan.className = "bubble-film";
+
+    const tintSpan = document.createElement("span");
+    tintSpan.className = "bubble-submerged-tint";
+
+    const waterlineSpan = document.createElement("span");
+    waterlineSpan.className = "bubble-waterline";
+
+    const coreSpan = document.createElement("span");
+    coreSpan.className = "node-core";
+    coreSpan.textContent = parsed.hasBubble ? parsed.core : "";
+
+    sphereSpan.appendChild(filmSpan);
+    sphereSpan.appendChild(tintSpan);
+    sphereSpan.appendChild(coreSpan);
+    sphereSpan.appendChild(waterlineSpan);
+
+    const tailSpan = document.createElement("span");
+    tailSpan.className = "node-tail";
+    if (!parsed.hasBubble) tailSpan.style.marginLeft = "0px";
+
+    node.appendChild(sphereSpan);
+    node.appendChild(tailSpan);
+
+    return { node, sphereSpan, tailSpan };
+  };
+
+  const bindBubblePopoverEvents = (node, bodyObj, restText) => {
+    const popover = document.createElement("div");
+    popover.className = "bottle-popover";
+    popover.textContent = restText;
+    node.appendChild(popover);
+
+    node.addEventListener("pointerdown", (e) => e.stopPropagation());
+    node.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const wasExpanded = node.classList.contains("is-expanded");
+      physicsBodies.forEach((b) => {
+        b.isExpanded = false;
+        b.el.classList.remove("is-expanded");
+      });
+      if (!wasExpanded) {
+        bodyObj.isExpanded = true;
+        bodyObj.vx = 0;
+        node.classList.toggle("open-down", curLvl > 52);
+        node.classList.add("is-expanded");
+      }
+    });
+  };
+
+  const SPARK_COUNT = 7;
+  let sparkParticles = [];
+
+  const triggerBubbleLiquefyBurst = async (bodyObj, token) => {
+    const node = bodyObj.el;
+    if (!node || !stageEl) return;
+
+    node.classList.add("is-squeezing");
+    bodyObj.squash = -0.16;
+    await utils.sleep(130);
+    if (token !== runToken || isUnlocked) return;
+
+    node.classList.remove("is-squeezing", "is-falling-bubble");
+    node.classList.add("is-bursting", "is-burst-born", "is-underwater-typing");
+
+    const originX = bodyObj.x;
+    const originY = bodyObj.y + bodyObj.radius;
+
+    for (let s = 0; s < SPARK_COUNT; s++) {
+      const sparkEl = document.createElement("span");
+      sparkEl.className = "burst-spark";
+      const size = 4 + Math.random() * 5;
+      const angle = (Math.PI * 2 * s) / SPARK_COUNT + (Math.random() - 0.5) * 0.45;
+      const speed = 135 + Math.random() * 95;
+
+      sparkEl.style.width = size.toFixed(1) + "px";
+      sparkEl.style.height = size.toFixed(1) + "px";
+      stageEl.appendChild(sparkEl);
+
+      sparkParticles.push({
+        el: sparkEl,
+        owner: bodyObj,
+        x: originX,
+        y: originY,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed * 0.72,
+        radius: size * 0.5,
+        opacity: 0.85,
+        attracting: false,
+        swaySeed: Math.random() * Math.PI * 2
+      });
+    }
+  };
+
+  const spawnTypingMicroBubble = (bodyObj, tailSpan) => {
+    if (!stageEl || !tailSpan) return;
+    const rect = tailSpan.getBoundingClientRect();
+    const stageRect = stageEl.getBoundingClientRect();
+    if (!rect.width && !stageRect.width) return;
+
+    const tb = document.createElement("span");
+    tb.className = "typing-micro-bubble";
+    const spawnX = utils.clamp(rect.right - stageRect.left, 16, lockedTankWidth - 16);
+    tb.style.left = spawnX.toFixed(1) + "px";
+    tb.style.bottom = (bodyObj.y + 16).toFixed(1) + "px";
+    tb.style.setProperty("--tx", ((Math.random() - 0.5) * 12).toFixed(1) + "px");
+    stageEl.appendChild(tb);
+    setTimeout(() => tb.remove(), 1450);
+  };
+
+  const implodeTextToBubble = async (bodyObj, token) => {
+    const node = bodyObj.el;
+    if (!node) return;
+
+    node.classList.add("is-liquefying");
+    await utils.sleep(160);
+    if (token !== runToken || isUnlocked) return;
+
+    node.classList.add("is-imploding");
+
+    sparkParticles.forEach((sp) => {
+      if (sp.owner === bodyObj) {
+        sp.attracting = true;
+      }
+    });
+
+    await utils.sleep(320);
+    if (token !== runToken || isUnlocked) return;
+
+    sparkParticles = sparkParticles.filter((sp) => {
+      if (sp.owner === bodyObj) {
+        sp.el.remove();
+        return false;
+      }
+      return true;
+    });
+
+    node.classList.remove("is-liquefying", "is-imploding", "is-bursting", "is-burst-born", "is-underwater-typing");
+  };
+
+  let curLvl = 0;
+  let targetIdleLvl = 0;
+  let isHolding = false;
+  let isUnlocked = false;
+  let inView = false;
+  let runToken = 0;
+
+  const runSequenceCycle = async (token) => {
+    if (!stageEl) return;
+    stageEl.innerHTML = "";
+    physicsBodies = [];
+    waveHeights.fill(0);
+    waveVels.fill(0);
+
+    targetIdleLvl = LIQUID_CFG.baseLevel;
+    await utils.sleep(600);
+    if (token !== runToken || isUnlocked) return;
+
+    const total = STAGE_CONFIG.lines.length;
+    const perSegmentWater = total > 0 ? (LIQUID_CFG.maxIdleLevel - LIQUID_CFG.baseLevel) / total : 0;
+
+    for (let i = 0; i < total; i++) {
+      if (token !== runToken || isUnlocked) return;
+
+      const parsed = parseBubbleSegment(STAGE_CONFIG.lines[i]);
+      const fullStr = (parsed.hasBubble ? parsed.core + " " : "") + parsed.rest;
+      const charCount = Array.from(fullStr).length;
+      const weightRatio = utils.clamp(charCount / Math.max(12, maxLineChars), 0.2, 1);
+      const predictedFullWidth = measureTextWidth(fullStr, unifiedFontSize) + 16;
+
+      const safeMargin = 22;
+      const maxStartX = Math.max(safeMargin, lockedTankWidth - predictedFullWidth - safeMargin);
+      const randomLeftX = safeMargin + Math.random() * (maxStartX - safeMargin);
+
+      const { node, sphereSpan, tailSpan } = createWaterNodeElement(parsed, unifiedFontSize);
+      const cursorSpan = document.createElement("span");
+      cursorSpan.className = "cursor";
+      stageEl.appendChild(node);
+
+      const sphereWidth = sphereSpan.getBoundingClientRect().width || 38;
+      const currentWaterPx = (curLvl / 100) * lockedTankHeight;
+      const desiredSink = STAGE_CONFIG.baseSinkDepth + weightRatio * STAGE_CONFIG.maxExtraSink;
+      const sunkBottom = Math.max(12, currentWaterPx - desiredSink);
+      const hoverBottom = Math.min(Math.max(18, currentWaterPx - 10), sunkBottom + 10);
+
+      if (parsed.hasBubble) node.classList.add("is-falling-bubble");
+      node.style.left = "0px";
+      node.style.bottom = "0px";
+      node.style.transition = "none";
+
+      const startY = lockedTankHeight - 16;
+      const bodyObj = {
+        el: node,
+        sphereEl: sphereSpan,
+        phase: "falling",
+        x: randomLeftX + sphereWidth / 2,
+        y: startY,
+        startY: startY,
+        targetHoverY: hoverBottom,
+        vx: 0,
+        vy: -45,
+        weightRatio: weightRatio,
+        safeMargin: safeMargin,
+        maxStartX: maxStartX,
+        hasSplashed: false,
+        breachState: 0,
+        risePrepTimer: 0, 
+        squash: -0.14,
+        squashVel: 0,
+        dropGrow: 0.30,
+        filmDrainPct: -35,
+        rot: 0,
+        rotVel: 0,
+        radius: sphereWidth / 2,
+        isBubble: false,
+        isExpanded: false,
+        submergedOffset: LIQUID_CFG.submergedOffset,
+        driftSeed: Math.random() * Math.PI * 2
+      };
+      physicsBodies.push(bodyObj);
+
+      await utils.sleep(STAGE_CONFIG.dropFallMs + STAGE_CONFIG.settlePauseMs);
+      if (token !== runToken || isUnlocked) return;
+
+      if (parsed.hasBubble) {
+        await triggerBubbleLiquefyBurst(bodyObj, token);
+        if (token !== runToken || isUnlocked) return;
+      } else {
+        node.classList.add("is-underwater-typing");
+      }
+
+      tailSpan.appendChild(cursorSpan);
+      const chars = Array.from(parsed.rest);
+      const segStartWater = LIQUID_CFG.baseLevel + perSegmentWater * i;
+      const perCharWater = chars.length > 0 ? perSegmentWater / chars.length : perSegmentWater;
+
+      if (chars.length === 0 && !isHolding) {
+        targetIdleLvl = Math.min(LIQUID_CFG.maxIdleLevel, segStartWater + perSegmentWater);
+      }
+
+      for (let c = 0; c < chars.length; c++) {
+        if (token !== runToken || isUnlocked) return;
+
+        const charSpan = document.createElement("span");
+        charSpan.className = "liquid-char";
+        charSpan.textContent = chars[c];
+        charSpan.style.setProperty("--float-delay", (c * -0.16).toFixed(2) + "s");
+        cursorSpan.insertAdjacentElement("beforebegin", charSpan);
+
+        if (c % 2 === 1) {
+          spawnTypingMicroBubble(bodyObj, tailSpan);
+        }
+
+        if (!isHolding) {
+          targetIdleLvl = Math.min(LIQUID_CFG.maxIdleLevel, segStartWater + perCharWater * (c + 1));
+        }
+        await utils.sleep(STAGE_CONFIG.typingSpeed);
+      }
+
+      await utils.sleep(STAGE_CONFIG.readHoldMs);
+      if (token !== runToken || isUnlocked) return;
+      cursorSpan.remove();
+
+      if (parsed.hasBubble) {
+        await implodeTextToBubble(bodyObj, token);
+        if (token !== runToken || isUnlocked) return;
+
+        bindBubblePopoverEvents(node, bodyObj, parsed.rest);
+        node.classList.add("is-bubble");
+
+        const bubbleW = sphereSpan.getBoundingClientRect().width || 40;
+        bodyObj.radius = bubbleW / 2;
+        bodyObj.phase = "rising";
+        bodyObj.isBubble = true;
+        bodyObj.breachState = 0;
+        bodyObj.risePrepTimer = 0;
+
+        bodyObj.squash = 0.26;
+        bodyObj.squashVel = -2.6;
+        bodyObj.vx = (Math.random() - 0.5) * 18;
+        bodyObj.vy = 0;
+      } else {
+        node.classList.remove("is-underwater-typing");
+      }
+
+      await utils.sleep(STAGE_CONFIG.stepPauseMs);
+      if (token !== runToken || isUnlocked) return;
+    }
+  };
+
+  const { space } = window.CoreBase;
+  let microBubbleAcc = 0;
+
+  const spawnAmbientMicroBubble = (waterPx) => {
+    if (!clipBoxEl || waterPx < 24) return;
+    const innerW = TankWorldField.getInnerSize().width;
+    const mb = document.createElement("span");
+    mb.className = "ambient-micro-bubble";
+    mb.textContent = String(Math.floor(Math.random() * 10));
+    const startX = 12 + Math.random() * Math.max(20, innerW - 24);
+    mb.style.setProperty("--start-x", startX.toFixed(1) + "px");
+    mb.style.setProperty("--sway", ((Math.random() - 0.5) * 14).toFixed(1) + "px");
+    mb.style.setProperty("--rise-h", Math.max(18, waterPx - 10).toFixed(1) + "px");
+    clipBoxEl.appendChild(mb);
+    setTimeout(() => mb.remove(), 3250);
+  };
+
+  const syncBubbleOpticsToDOM = (b, meniscusData, tSec) => {
+    const sphereEl = b.sphereEl;
+    if (!sphereEl) return;
+
+    const { submergedRatio, meniscusPct, widthPct, tiltDeg, bendPx } = meniscusData;
+
+    let shapeStr = "48% 52% 50% 50% / 50% 50% 48% 52%";
+    if (b.isBubble) {
+      if (submergedRatio > 0.72) {
+        shapeStr = "50% 50% 50% 50% / 56% 56% 44% 44%";
+      } else if (submergedRatio > 0.35 && b.vy > 2) {
+        shapeStr = "40% 40% 55% 55% / 60% 60% 40% 40%";
+      }
+    }
+    sphereEl.style.setProperty("--bubble-shape", shapeStr);
+
+    const edgeFade = Math.min(submergedRatio / 0.12, (1 - submergedRatio) / 0.08);
+    const waterlineAlpha = b.isBubble ? utils.clamp(edgeFade, 0, 1) : 0;
+
+    const clarity = 1 - submergedRatio * 0.64;
+    const speedEnergy = utils.clamp((Math.abs(b.vy) * 0.045 + Math.abs(b.vx) * 0.025 + Math.abs(b.squash) * 1.4), 0, 1);
+    const rippleCycle = ((tSec * 0.78 + b.driftSeed) % 1);
+    const rippleScale = 0.82 + rippleCycle * (0.36 + speedEnergy * 0.30);
+    const rippleAlpha = waterlineAlpha * (1 - rippleCycle) * (0.28 + speedEnergy * 0.54);
+
+    sphereEl.style.setProperty("--anti-rot", (-b.rot).toFixed(2) + "deg");
+    sphereEl.style.setProperty("--film-clarity", clarity.toFixed(3));
+    sphereEl.style.setProperty("--drain-y", b.filmDrainPct.toFixed(1) + "%");
+    sphereEl.style.setProperty("--meniscus-y", meniscusPct.toFixed(2) + "%");
+    sphereEl.style.setProperty("--meniscus-w", widthPct.toFixed(1) + "%");
+    sphereEl.style.setProperty("--meniscus-bend", bendPx.toFixed(2) + "px");
+    sphereEl.style.setProperty("--tint-alpha", submergedRatio > 0.02 ? "1" : "0");
+    sphereEl.style.setProperty("--waterline-alpha", waterlineAlpha.toFixed(3));
+    sphereEl.style.setProperty("--wave-tilt", tiltDeg.toFixed(2) + "deg");
+    sphereEl.style.setProperty("--ripple-scale", rippleScale.toFixed(3));
+    sphereEl.style.setProperty("--ripple-alpha", rippleAlpha.toFixed(3));
+  };
+
+  const stepTankPhysics = (dt, now) => {
+    if (!liquidEl || isUnlocked) return;
+
+    if (isHolding) {
+      const baseRate = (100 - LIQUID_CFG.maxIdleLevel) / Math.max(0.2, LIQUID_CFG.holdFillSec);
+      const tensionFactor = curLvl > 95 ? 0.68 : 1.0;
+      curLvl = Math.min(100, curLvl + baseRate * tensionFactor * dt);
+
+      if (curLvl >= 100) {
+        curLvl = 100;
+        isHolding = false;
+        isUnlocked = true;
+        if (badgeEl) {
+          badgeEl.classList.remove("is-filling");
+          badgeEl.classList.add("is-full");
+        }
+        setTimeout(openAuthorModal, 160);
+      }
+    } else if (inView && curLvl < targetIdleLvl) {
+      const diff = targetIdleLvl - curLvl;
+      curLvl = utils.lerp(curLvl, targetIdleLvl, Math.min(1, LIQUID_CFG.stepSmooth * dt));
+      if (diff < 0.05) curLvl = targetIdleLvl;
+    } else if (curLvl > targetIdleLvl) {
+      const dropRate = (100 - LIQUID_CFG.maxIdleLevel) / Math.max(0.2, LIQUID_CFG.dropSec);
+      curLvl = Math.max(targetIdleLvl, curLvl - dropRate * dt);
+    }
+
+    liquidEl.style.height = curLvl.toFixed(2) + "%";
+    const { width: innerWidth, height: innerHeight } = TankWorldField.getInnerSize();
+    const baseWaterY = TankWorldField.getBaseWaterY(curLvl);
+    const wavePhase = light.getState().wavePhase;
+    const tSec = now * 0.001;
+
+    TankWorldField.stepWave(dt, wavePhase);
+
+    if (inView) {
+      microBubbleAcc += dt;
+      if (microBubbleAcc >= 1.4) {
+        microBubbleAcc = 0;
+        spawnAmbientMicroBubble(baseWaterY);
+      }
+    }
+
+    if (physicsBodies.length > 0) {
+      const maxBottom = Math.max(14, innerHeight - 44);
+
+      for (let i = 0; i < physicsBodies.length; i++) {
+        const b = physicsBodies[i];
+
+        const springAcc = -155 * b.squash - 10.5 * b.squashVel;
+        b.squashVel += springAcc * dt;
+        b.squash += b.squashVel * dt;
+
+        const currentScaleX = (b.phase === "falling" ? b.dropGrow : 1) * (1 + b.squash);
+        const currentScaleY = (b.phase === "falling" ? b.dropGrow : 1) * (1 - b.squash * 0.88);
+        const spanR = b.radius * currentScaleX;
+
+        const waveSample = TankWorldField.sampleThreePoints(b.x, spanR, baseWaterY, wavePhase);
+        const meniscusData = space.solveMeniscus({
+          yLeft: waveSample.yLeft,
+          yCenter: waveSample.yCenter,
+          yRight: waveSample.yRight,
+          spanRadius: spanR,
+          bodyBottomY: b.y,
+          bodyRadius: b.radius,
+          scaleY: currentScaleY
+        });
+        const localSurfaceY = waveSample.yCenter;
+        const submergedRatio = meniscusData.submergedRatio;
+
+        if (b.phase === "falling") {
+          const fallProgress = utils.clamp((b.startY - b.y) / Math.max(1, b.startY - localSurfaceY), 0, 1);
+          b.dropGrow = utils.lerp(0.30, 1.0, Math.pow(fallProgress, 0.72));
+
+          if (b.y > localSurfaceY) {
+            b.vy -= 920 * dt;
+            b.y += b.vy * dt;
+            b.squash = utils.lerp(b.squash, -0.14, Math.min(1, 8 * dt));
+          } else {
+            if (!b.hasSplashed) {
+              b.hasSplashed = true;
+              b.dropGrow = 1.0;
+              b.squash = 0.24;
+              b.squashVel = 1.4;
+              b.vy *= 0.24;
+
+              TankWorldField.disturb(b.x, 42, -95 * (0.75 + b.weightRatio * 0.4));
+              triggerRealWaterSplash(b.x, baseWaterY, b.weightRatio);
+
+              const deflectShift = applyDropCollisionPhysics(b.x, b.radius, baseWaterY, b.weightRatio);
+              const clampedLeft = utils.clamp((b.x - b.radius) + deflectShift, b.safeMargin, b.maxStartX);
+              b.vx = ((clampedLeft + b.radius) - b.x) * 4.5;
+            }
+
+            const breathOffset = Math.sin(tSec * 2.2 + b.driftSeed) * 2.2;
+            const desiredY = b.targetHoverY + breathOffset;
+            b.vy = (b.vy + (desiredY - b.y) * 16 * dt) * 0.82;
+            b.vx *= 0.88;
+            b.x += b.vx * dt;
+            b.y += b.vy * dt;
+          }
+
+          syncBubbleOpticsToDOM(b, meniscusData, tSec);
+          const drawX = b.x - b.radius;
+
+          b.el.style.opacity = utils.clamp(fallProgress * 4.5 + 0.15, 0, 1).toFixed(2);
+          b.el.style.transform =
+            "translate3d(" + drawX.toFixed(2) + "px, " + (-b.y).toFixed(2) + "px, 0) scale(" +
+            currentScaleX.toFixed(3) + ", " + currentScaleY.toFixed(3) + ")";
+          continue;
+        }
+
+        b.risePrepTimer += dt;
+        const targetY = utils.clamp(localSurfaceY + b.submergedOffset, 10, maxBottom);
+
+        if (!b.isExpanded) {
+          if (b.risePrepTimer < 0.28) {
+            b.vx *= 0.90;
+            b.vy *= 0.85;
+            b.x += b.vx * dt;
+            b.y += b.vy * dt;
+          } else if (b.risePrepTimer < 0.44) {
+            b.vy = utils.lerp(b.vy, -36, Math.min(1, 18 * dt));
+            b.squash = utils.lerp(b.squash, 0.22, Math.min(1, 16 * dt));
+            b.y = Math.max(8, b.y + b.vy * dt);
+          } else {
+            if (b.risePrepTimer - dt < 0.44) {
+              b.vy = 68;
+              b.squashVel = -2.2;
+            }
+            const wanderAx = Math.sin(tSec * 1.05 + b.driftSeed) * 14;
+            const buoyancyForce = (targetY - b.y) * (LIQUID_CFG.bubbleRiseSmooth * 4.6);
+
+            b.vx = (b.vx + wanderAx * dt) * 0.962;
+            b.vy = (b.vy + buoyancyForce * dt) * 0.89;
+            b.x += b.vx * dt;
+            b.y += b.vy * dt;
+          }
+
+          const minX = b.radius + 10;
+          const maxX = innerWidth - b.radius - 10;
+          if (b.x < minX) {
+            b.x = minX;
+            b.vx = Math.abs(b.vx) * 0.65 + 6;
+          } else if (b.x > maxX) {
+            b.x = maxX;
+            b.vx = -Math.abs(b.vx) * 0.65 - 6;
+          }
+        }
+
+        if (b.risePrepTimer >= 0.44 && submergedRatio > 0.62 && submergedRatio < 1.0 && b.vy > 3) {
+          TankWorldField.disturb(b.x, 38, b.vy * 1.45 * dt);
+        }
+
+        if (b.risePrepTimer >= 0.44 && b.breachState === 0 && submergedRatio <= 0.62) {
+          b.breachState = 1;
+          b.squash = -0.18;
+          b.squashVel = 1.4;
+          b.filmDrainPct = -10;
+          TankWorldField.disturb(b.x, 34, 48);
+        }
+
+        if (b.breachState === 1 && submergedRatio <= 0.44) {
+          b.breachState = 2;
+          b.squash = 0.16;
+          b.squashVel = -1.8;
+          TankWorldField.disturb(b.x, 44, -68);
+        }
+
+        if (b.breachState >= 1 && b.filmDrainPct < 130) {
+          b.filmDrainPct += 145 * dt;
+        }
+
+        for (let j = i + 1; j < physicsBodies.length; j++) {
+          const other = physicsBodies[j];
+          if (!other.isBubble) continue;
+          const dx = other.x - b.x;
+          const dy = other.y - b.y;
+          const dist = Math.hypot(dx, dy) || 0.1;
+          const minDist = b.radius + other.radius + 6;
+
+          if (dist < minDist) {
+            const nx = dx / dist;
+            const ny = dy / dist;
+            const push = (minDist - dist) * 0.5;
+
+            if (!b.isExpanded) {
+
+              b.x -= nx * push;
+              b.y -= ny * push * 0.4;
+              b.vx -= nx * 18 * dt;
+              b.squashVel += 0.65;
+            }
+            if (!other.isExpanded) {
+              other.x += nx * push;
+              other.y += ny * push * 0.4;
+              other.vx += nx * 18 * dt;
+              other.squashVel += 0.65;
+            }
+          }
+        }
+
+        const buoyTilt = Math.cos(wavePhase + b.x * 0.035 + b.driftSeed) * 3.8;
+        b.rotVel += ((buoyTilt - b.rot) * 14 - b.rotVel * 3.8) * dt;
+        b.rot += b.rotVel * dt;
+
+        syncBubbleOpticsToDOM(b, meniscusData, tSec);
+
+        const drawX = b.x - b.radius;
+        b.el.style.transform =
+          "translate3d(" + drawX.toFixed(2) + "px, " + (-b.y).toFixed(2) + "px, 0) rotate(" +
+          b.rot.toFixed(2) + "deg) scale(" + currentScaleX.toFixed(3) + ", " + currentScaleY.toFixed(3) + ")";
+      }
+    }
+
+    if (sparkParticles.length > 0) {
+      for (let k = sparkParticles.length - 1; k >= 0; k--) {
+        const sp = sparkParticles[k];
+        const owner = sp.owner;
+
+        if (sp.attracting && owner) {
+          const targetX = owner.x;
+          const targetY = owner.y + owner.radius;
+          const dx = targetX - sp.x;
+          const dy = targetY - sp.y;
+          const dist = Math.hypot(dx, dy) || 0.1;
+
+          const pullAccel = 1450;
+          sp.vx = (sp.vx + (dx / dist) * pullAccel * dt) * 0.90;
+          sp.vy = (sp.vy + (dy / dist) * pullAccel * dt) * 0.90;
+          sp.x += sp.vx * dt;
+          sp.y += sp.vy * dt;
+
+          const speed = Math.hypot(sp.vx, sp.vy);
+          const angleRad = Math.atan2(-sp.vy, sp.vx);
+          const stretch = 1 + Math.min(0.85, speed * 0.0032);
+          const shrink = utils.clamp(dist / 24, 0.18, 1);
+
+          sp.el.style.opacity = (sp.opacity * shrink).toFixed(2);
+          sp.el.style.transform =
+            "translate3d(" + (sp.x - sp.radius).toFixed(1) + "px, " + (-(sp.y - sp.radius)).toFixed(1) +
+            "px, 0) rotate(" + angleRad.toFixed(2) + "rad) scale(" +
+            (stretch * shrink).toFixed(2) + ", " + (shrink / Math.sqrt(stretch)).toFixed(2) + ")";
+
+          if (dist < 6) {
+            sp.el.remove();
+            sparkParticles.splice(k, 1);
+          }
+          continue;
+        }
+
+        const swayForce = Math.sin(tSec * 2.8 + sp.swaySeed) * 26;
+        const buoyancy = 16;
+        sp.vx = (sp.vx + swayForce * dt) * 0.91;
+        sp.vy = (sp.vy + buoyancy * dt) * 0.90;
+        sp.x = utils.clamp(sp.x + sp.vx * dt, 8, innerWidth - 8);
+        sp.y += sp.vy * dt;
+
+        const surfY = TankWorldField.getSurfaceYAt(sp.x, baseWaterY, wavePhase) - sp.radius - 2;
+        if (sp.y > surfY) {
+          sp.y = surfY;
+          sp.vy = Math.min(0, sp.vy * -0.25);
+        }
+
+        sp.el.style.opacity = sp.opacity.toFixed(2);
+        sp.el.style.transform =
+          "translate3d(" + (sp.x - sp.radius).toFixed(1) + "px, " + (-(sp.y - sp.radius)).toFixed(1) + "px, 0) scale(1)";
+      }
+    }
+  };
+
+  let modalOpenedAt = 0;
+
+  const openAuthorModal = () => {
+    if (modalEl) {
+      modalOpenedAt = Date.now();
+      modalEl.classList.add("show");
+    }
+  };
+
+  const resetCycleState = (immediateEmpty) => {
+    runToken += 1;
+    isHolding = false;
+    physicsBodies = [];
+    sparkParticles = [];
+    waveHeights.fill(0);
+    waveVels.fill(0);
+    if (badgeEl) badgeEl.classList.remove("is-filling", "is-full");
+    if (stageEl) stageEl.innerHTML = "";
+    targetIdleLvl = 0;
+    if (immediateEmpty) {
+      curLvl = 0;
+      if (liquidEl) liquidEl.style.height = "0%";
+    }
+  };
+
+  const initModule99 = () => {
+    if (!badgeEl) return;
+
+    utils.loadFont("VT323", "fonts." + "gstatic.com", "s/vt323/v18/pxiKyp0ihIEF2hsY.ttf");
+    measureAndLockTank();
+
+    sensors.attachHoldDetector(badgeEl, {
+      ignoreSelector: ".water-node.is-bubble",
+      onHoldStart: () => {
+        if (isUnlocked) return;
+        physicsBodies.forEach((b) => {
+          b.isExpanded = false;
+          b.el.classList.remove("is-expanded");
+        });
+        isHolding = true;
+        badgeEl.classList.add("is-filling");
+      },
+      onHoldEnd: () => {
+        if (!isHolding) return;
+        isHolding = false;
+        badgeEl.classList.remove("is-filling");
+      }
+    });
+
+    sensors.attachViewObserver(badgeEl, {
+      threshold: 0.15,
+      onEnter: () => {
+        inView = true;
+        badgeEl.classList.add("is-visible");
+        if (!isUnlocked) {
+          resetCycleState(true);
+          runSequenceCycle(runToken);
+        }
+      },
+      onLeave: () => {
+        inView = false;
+        if (!isUnlocked) {
+          badgeEl.classList.remove("is-visible");
+          resetCycleState(true);
+        }
+      }
+    });
+
+    if (modalEl) {
+      modalEl.addEventListener("click", () => {
+        if (Date.now() - modalOpenedAt < 500) return;
+        modalEl.classList.remove("show");
+        isUnlocked = false;
+        resetCycleState(true);
+        if (inView) runSequenceCycle(runToken);
+      });
+    }
+
+    ticker.subscribe(stepTankPhysics);
+  };
+
+  initModule99();
+})();
+
+</script>
+
+</body>
+</html>
